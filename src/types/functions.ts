@@ -97,6 +97,8 @@ export interface UpdateTextFileOptions extends FileOperationOptions {
 }
 
 export interface TerminalOutputOptions {
+	/** The number of lines printed before the output, as Clack `spacing` (default: 1 for log messages, 0 for prompts). */
+	linesBefore?: number
 	/** Custom input stream (default: process.stdin). */
 	input?: Readable
 	/** Custom output stream (default: process.stdout; process.stderr for `showError`). */

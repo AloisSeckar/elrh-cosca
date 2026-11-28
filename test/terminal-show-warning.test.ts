@@ -18,7 +18,7 @@ describe('Test showWarning terminal helper', () => {
     const logSpy = vi.spyOn(log, 'warn')
     getStdoutSpy()
     showWarning('Hello!')
-    expect(logSpy).toHaveBeenCalledWith('Hello!', { output: process.stdout })
+    expect(logSpy).toHaveBeenCalledWith('Hello!', { output: process.stdout, spacing: 1 })
   })
 
   test('should pass custom output stream to Clack log.warn', () => {
@@ -26,7 +26,7 @@ describe('Test showWarning terminal helper', () => {
     const output = new PassThrough()
     try {
       showWarning({ message: 'Hello!', output })
-      expect(logSpy).toHaveBeenCalledWith('Hello!', { output })
+      expect(logSpy).toHaveBeenCalledWith('Hello!', { output, spacing: 1 })
       expect(output.read().toString()).toContain('Hello!')
     } finally {
       output.destroy()
@@ -44,6 +44,6 @@ describe('Test showWarning terminal helper', () => {
       if (previous === undefined) delete process.env.FORCE_COLOR
       else process.env.FORCE_COLOR = previous
     }
-    expect(logSpy).toHaveBeenCalledWith('\u001b[35mHello!\u001b[39m', { output: process.stdout })
+    expect(logSpy).toHaveBeenCalledWith('\u001b[35mHello!\u001b[39m', { output: process.stdout, spacing: 1 })
   })
 })

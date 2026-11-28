@@ -1,7 +1,7 @@
 import type { Writable } from 'node:stream'
 import type { InspectColor } from 'node:util'
 import { styleText } from 'node:util'
-import { cancel, isCancel, type CANCEL_SYMBOL, type LogMessageOptions } from '@clack/prompts'
+import { cancel, isCancel, S_BAR, type CANCEL_SYMBOL, type LogMessageOptions } from '@clack/prompts'
 import type { ShowMessageOptions } from '../types/functions.js'
 
 /**
@@ -21,6 +21,18 @@ export function formatTerminalText(text: string, output: Writable, color?: Inspe
 }
 
 /**
+ * Writes guide-bar lines before a prompt, mirroring the Clack native `spacing` used by `log.*` methods.
+ *
+ * @param {number} lines - Number of lines to write (none when zero or negative).
+ * @param {Writable} output - Target output stream.
+ */
+export function writeLinesBeforePrompt(lines: number, output: Writable): void {
+  for (let i = 0; i < lines; i++) {
+    output.write(`${formatTerminalText(S_BAR, output, 'gray')}\n`)
+  }
+}
+
+/**
  * Normalizes `show*` options and writes the formatted message through a Clack `log.*` method.
  *
  * @param {(message: string, opts?: LogMessageOptions) => void} logFn - Clack log function to invoke.
@@ -32,8 +44,8 @@ export function writeLog(
   opts: string | ShowMessageOptions,
   defaults: { output?: Writable, color?: InspectColor } = {},
 ): void {
-  const { message, output = defaults.output ?? process.stdout, color = defaults.color }: ShowMessageOptions = typeof opts === 'string' ? { message: opts } : opts
-  logFn(formatTerminalText(message, output, color), { output })
+  const { message, output = defaults.output ?? process.stdout, color = defaults.color, linesBefore = 1 }: ShowMessageOptions = typeof opts === 'string' ? { message: opts } : opts
+  logFn(formatTerminalText(message, output, color), { output, spacing: linesBefore })
 }
 
 /**

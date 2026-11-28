@@ -31,6 +31,10 @@ async function main() {
   showError({ message: 'ERROR!' })
   showError({ message: 'ERROR!', color: 'cyan' })
 
+  console.log('\nTest linesBefore')
+  showMessage({ message: 'No line before', linesBefore: 0 })
+  showMessage({ message: '2 lines before', linesBefore: 2 })
+
   console.log('\nTest getEnvValue')
   const envFilePath = 'test/fixtures/.env'
   const a = getEnvValue({ key: 'A', envFilePath })

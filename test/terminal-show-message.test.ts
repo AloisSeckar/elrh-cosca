@@ -18,7 +18,7 @@ describe('Test showMessage terminal helper', () => {
     const logSpy = vi.spyOn(log, 'message')
     const stdoutSpy = getStdoutSpy()
     showMessage({ message: 'Hello!' })
-    expect(logSpy).toHaveBeenCalledWith('Hello!', { output: process.stdout })
+    expect(logSpy).toHaveBeenCalledWith('Hello!', { output: process.stdout, spacing: 1 })
     expect(stdoutSpy).toHaveBeenCalledWith(expect.stringContaining('Hello!'))
   })
 
@@ -26,7 +26,7 @@ describe('Test showMessage terminal helper', () => {
     const logSpy = vi.spyOn(log, 'message')
     getStdoutSpy()
     showMessage('Hello!')
-    expect(logSpy).toHaveBeenCalledWith('Hello!', { output: process.stdout })
+    expect(logSpy).toHaveBeenCalledWith('Hello!', { output: process.stdout, spacing: 1 })
   })
 
   test('should style the message when color is set', () => {
@@ -40,7 +40,7 @@ describe('Test showMessage terminal helper', () => {
       if (previous === undefined) delete process.env.FORCE_COLOR
       else process.env.FORCE_COLOR = previous
     }
-    expect(logSpy).toHaveBeenCalledWith('\u001b[31mHello!\u001b[39m', { output: process.stdout })
+    expect(logSpy).toHaveBeenCalledWith('\u001b[31mHello!\u001b[39m', { output: process.stdout, spacing: 1 })
   })
 
   test('should write to a custom output stream instead of stdout', () => {

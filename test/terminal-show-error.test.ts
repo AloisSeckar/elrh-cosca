@@ -18,7 +18,7 @@ describe('Test showError terminal helper', () => {
     const logSpy = vi.spyOn(log, 'error')
     const stderrSpy = getStderrSpy()
     showError({ message: 'Error!' })
-    expect(logSpy).toHaveBeenCalledWith('Error!', { output: process.stderr })
+    expect(logSpy).toHaveBeenCalledWith('Error!', { output: process.stderr, spacing: 1 })
     expect(stderrSpy).toHaveBeenCalledWith(expect.stringContaining('Error!'))
   })
 
@@ -26,7 +26,7 @@ describe('Test showError terminal helper', () => {
     const logSpy = vi.spyOn(log, 'error')
     getStderrSpy()
     showError('Error!')
-    expect(logSpy).toHaveBeenCalledWith('Error!', { output: process.stderr })
+    expect(logSpy).toHaveBeenCalledWith('Error!', { output: process.stderr, spacing: 1 })
   })
 
   test('should style the message when color is set', () => {
@@ -40,7 +40,7 @@ describe('Test showError terminal helper', () => {
       if (previous === undefined) delete process.env.FORCE_COLOR
       else process.env.FORCE_COLOR = previous
     }
-    expect(logSpy).toHaveBeenCalledWith('\u001b[33mError!\u001b[39m', { output: process.stderr })
+    expect(logSpy).toHaveBeenCalledWith('\u001b[33mError!\u001b[39m', { output: process.stderr, spacing: 1 })
   })
 
   test('should write to a custom output stream instead of stderr', () => {

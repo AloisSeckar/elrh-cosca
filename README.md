@@ -346,6 +346,7 @@ Terminal helpers are built on [`@clack/prompts`](https://bomb.sh/docs/clack/pack
 
 ```ts
 interface TerminalOutputOptions {
+  linesBefore?: number
   input?: Readable
   output?: Writable
   color?: InspectColor
@@ -409,7 +410,7 @@ function showDebug(opts: string | ShowMessageOptions): void
 
 Log helpers backed by Clack: `showInfo` uses `log.info` (white by default), `showSuccess` uses `log.success` (green), `showWarning` uses `log.warn` (yellow), and `showDebug` delegates to `showMessage` with gray text. Custom `color` can be provided to style the message text via `styleText`.
 
-All terminal helpers share the `TerminalOutputOptions` fields; `input` is only used by `promptUser` and ignored by the `show*` helpers.
+All terminal helpers share the `TerminalOutputOptions` fields. `linesBefore` sets the number of lines printed before the output (default: `1` for `show*` helpers and `0` for `promptUser`). Option `input` is only used by `promptUser` and ignored by the `show*` helpers.
 
 ### List of other utils
 
