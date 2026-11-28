@@ -373,7 +373,7 @@ If the user cancels a prompt (e.g. via Ctrl+C), a cancellation message will be p
 
 By default it uses `process.stdin` and `process.stdout` streams. To use custom NodeJS streams, pass `input` and `output` directly in `opts`, e.g. `promptUser({ question: 'Continue?', input, output })`. When no extra options are needed, a plain string can be passed instead: `promptUser('Continue?')`.
 
-When `color` is set, the question is styled via `styleText` from `node:util` (default: no color).
+The question is styled via `styleText` from `node:util` using `color` (default: cyan).
 
 #### `showMessage`
 

@@ -41,7 +41,7 @@ async function main() {
   console.log('\nTest promptUser')
   const input = await promptUser({ question: 'Is it today?' })
   console.log('User input:', input)
-  const inputMulti = await promptUser({ question: 'What day is it?', multiChoice: ['Yesterday', 'Today', 'Tomorrow'] })
+  const inputMulti = await promptUser({ question: 'What day is it?', multiChoice: ['Yesterday', 'Today', 'Tomorrow'], color: 'magenta' })
   console.log('User input:', inputMulti)
 
   console.log('\nTest createFileFromTemplate')
