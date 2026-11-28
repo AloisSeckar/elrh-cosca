@@ -5,7 +5,7 @@ import { cancel, isCancel, type CANCEL_SYMBOL, type LogMessageOptions } from '@c
 import type { ShowMessageOptions } from '../types/functions.js'
 
 /**
- * Formats terminal text with an optional `styleText` color for the given output stream.
+ * Formats terminal text with an optional `styleText` color for the given output stream. For multi-line texts, color is applied to each line separately.
  *
  * @param {string} text - Text to format.
  * @param {Writable} output - Target output stream used for color capability detection.
@@ -13,7 +13,11 @@ import type { ShowMessageOptions } from '../types/functions.js'
  * @returns {string} Styled or plain text.
  */
 export function formatTerminalText(text: string, output: Writable, color?: InspectColor): string {
-  return color ? styleText(color, text, { stream: output as NodeJS.WriteStream }) : text
+  if (!color) return text
+  return text
+    .split('\n')
+    .map(line => styleText(color, line, { stream: output as NodeJS.WriteStream }))
+    .join('\n')
 }
 
 /**
