@@ -2,6 +2,14 @@
 
 Overview of the newest features in COSCA.
 
+## 0.6.0-alpha.2
+
+`2026-11-29`
+
+- feat: re-introduce `linesBefore` option in terminal functions
+- feat: prompt questions are printed in cyan by default
+- fix: apply text color on multi-line text correctly
+
 ## 0.6.0-alpha.1
 
 `2026-11-28`
