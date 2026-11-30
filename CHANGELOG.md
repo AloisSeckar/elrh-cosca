@@ -2,6 +2,16 @@
 
 Overview of the newest features in COSCA.
 
+## 0.6.0
+
+`2026-11-30`
+
+- feat: start using [Clack Prompts](https://bomb.sh/docs/clack/packages/prompts/) for terminal interactions (#38)
+  - **BREAKING:** the `linesAfter` option was removed - vertical spacing is now controled solely by `linesBefore`
+  - **BREAKING:** custom terminal input type narrowed from `NodeJS.ReadableStream` to `Readable`
+  - **BREAKING:** custom terminal output type narrowed from `NodeJS.WritableStream` to `Writable`
+- build: start enforcing `pnpm` for development
+
 ## 0.6.0-alpha.2
 
 `2026-11-29`
@@ -14,7 +24,7 @@ Overview of the newest features in COSCA.
 
 `2026-11-28`
 
-- **BREAKING:** start using [Clack Prompts](https://bomb.sh/docs/clack/packages/prompts/) for terminal interactions (#38) 
+- **BREAKING:** start using [Clack Prompts](https://bomb.sh/docs/clack/packages/prompts/) for terminal interactions (#38)
 
 ## 0.5.3
 
