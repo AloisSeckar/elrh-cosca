@@ -7,7 +7,7 @@ Overview of the newest features in COSCA.
 `2026-11-30`
 
 - feat: start using [Clack Prompts](https://bomb.sh/docs/clack/packages/prompts/) for terminal interactions (#38)
-  - **BREAKING:** the `linesAfter` option was removed - vertical spacing is now controled solely by `linesBefore`
+  - **BREAKING:** the `linesAfter` option was removed - vertical spacing is now controlled solely by `linesBefore`
   - **BREAKING:** custom terminal input type narrowed from `NodeJS.ReadableStream` to `Readable`
   - **BREAKING:** custom terminal output type narrowed from `NodeJS.WritableStream` to `Writable`
 - build: start enforcing `pnpm` for development
@@ -69,8 +69,8 @@ Overview of the newest features in COSCA.
 - **BREAKING:** drop duplicate `ShowErrorOptions` type
 - **BREAKING:** refactor several other function type definitions
 - **BREAKING:** adjust newline behavior of `showMessage` and `showError`
-- feat: allow `linesBefore` option in `showMessage`/`showError`/`promtUser` (#25)
-- feat: allow string-only parameter in `showMessage`/`showError`/`promtUser` (#26)
+- feat: allow `linesBefore` option in `showMessage`/`showError`/`promptUser` (#25)
+- feat: allow string-only parameter in `showMessage`/`showError`/`promptUser` (#26)
 - feat: allow font colors in text output functions (#27)
 - feat: new `showInfo`, `showSuccess`, `showWarning` and `showDebug` functions (#28)
 - feat: new config for maximum filesize, download request timeout and number of allowed redirects (#32)
