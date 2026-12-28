@@ -85,10 +85,10 @@ elrh-cosca/
 
 ## Quick Commands
 
-| Action                                                                | Command           |
-| --------------------------------------------------------------------- | ----------------- |
-| Install                                                               | `pnpm install`    |
-| Test with coverage                                                    | `pnpm test`       |
-| Build (runs install, tests, `tsc` and `vite build`)                   | `pnpm build`      |
-| Manual test of built `dist` (interactive, changes files in `test`)    | `pnpm test-cosca` |
-| Landing page dev server                                               | `pnpm dev`        |
+| Action                                                                  | Command           |
+| ----------------------------------------------------------------------- | ----------------- |
+| Install                                                                 | `pnpm install`    |
+| Test with coverage                                                      | `pnpm test`       |
+| Build (runs install, tests, `tsc`, `vite build` and package type checks) | `pnpm build`      |
+| Manual test of built `dist` (interactive, changes files in `test`)      | `pnpm test-cosca` |
+| Landing page dev server                                                 | `pnpm dev`        |
