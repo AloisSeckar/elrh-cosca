@@ -1,15 +1,12 @@
 {
   "name": "elrh-cosca",
   "version": "0.6.1",
-  "type": "module",
-  "engines": {
-    "node": ">=22.13.0"
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AloisSeckar/elrh-cosca"
   },
   "sideEffects": false,
-  "files": [
-    "dist",
-    "CHANGELOG.md"
-  ],
+  "type": "module",
   "exports": {
     ".": {
       "types": "./dist/types/index.d.ts",
@@ -19,13 +16,20 @@
   },
   "module": "./dist/elrh-cosca.mjs",
   "types": "./dist/types/index.d.ts",
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
   "scripts": {
-    "dev": "vite",
     "build": "pnpm install && vitest run && tsc && vite build && pnpm test:types",
+    "dev": "vite",
     "prepublishOnly": "pnpm build",
     "test": "vitest run --coverage",
-    "test-cosca": "node test/cosca-test.js",
-    "test:types": "tsc --ignoreConfig --noEmit --module NodeNext --moduleResolution NodeNext --target ES2021 --strict --skipLibCheck false --types node type-tests/package-types.mts && tsc --ignoreConfig --noEmit --module ESNext --moduleResolution Bundler --target ES2021 --strict --skipLibCheck false --types node type-tests/package-types.mts"
+    "test:types": "tsc --ignoreConfig --noEmit --module NodeNext --moduleResolution NodeNext --target ES2021 --strict --skipLibCheck false --types node type-tests/package-types.mts && tsc --ignoreConfig --noEmit --module ESNext --moduleResolution Bundler --target ES2021 --strict --skipLibCheck false --types node type-tests/package-types.mts",
+    "test-cosca": "node test/cosca-test.js"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.9.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
@@ -35,8 +39,8 @@
     "vite-plugin-dts": "^5.1.2",
     "vitest": "^5.1.2"
   },
-  "dependencies": {
-    "@clack/prompts": "^1.9.0"
-  },
-  "packageManager": "pnpm@12.31.0"
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": ">=22.13.0"
+  }
 }
