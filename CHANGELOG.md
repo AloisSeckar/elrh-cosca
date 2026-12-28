@@ -2,6 +2,14 @@
 
 Overview of the newest features in COSCA.
 
+## 0.6.1
+
+`2026-12-28`
+
+- feat: ensure NodeNext TypeScript compatibility (#39)
+- build: bump deps (`vite`, `@types/node`) and `pnpm`
+- build: setup [trusted publishing](https://docs.npmjs.com/trusted-publishers) via GitHub Actions
+
 ## 0.6.0
 
 `2026-11-30`
