@@ -79,3 +79,5 @@ When adding/changing a function, it should be documented in `README.md` accordin
 Option fields are documented twice: as `@param opts.*` tags in the function's JSDoc and as JSDoc comments on the matching interface fields in `src/types/functions.ts`. When adding/changing an option, always update both places so the texts stay aligned. Note that blindly copying a comment word-by-word from one place to another is not always desirable, as the function context is sometimes narrower than the general type (e.g. description of the `color` option in terminal functions).
 
 To accept changes, `pnpm build` must pass.
+
+For feature-scoped QA, skip visual-interface checks of the top-level `index.html`; it is a static landing page and is not shipped with this library. Run those checks only when the user explicitly requests whole-project visual QA.
